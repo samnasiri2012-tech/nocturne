@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>NOCTURNE — Find your quiet.</title>
+  <meta name="theme-color" content="#080a0f" />
+  <meta name="description" content="Find your quiet in eight cinematic worlds. Mix ambient sounds, set the weather and settle into a focus session." />
+  <link rel="icon" type="image/svg+xml" href="./moon.svg" />
+  <link rel="preload" href="./scenes/0.webp" as="image" fetchpriority="high"/>
+  <style>
+    html,body{margin:0;background:#080a0f;color:#f3f4f8}
+    #curtain{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:25px;background:#090b13;z-index:999;letter-spacing:.4em;font:16px Georgia;transition:opacity .45s;pointer-events:none}
+    #curtain img{animation:breathe 1.5s infinite alternate} @keyframes breathe{to{filter:drop-shadow(0 0 22px #a99bff);transform:scale(1.1)}}
+    @media(prefers-reduced-motion:reduce){#curtain img{animation:none}}
+  </style>
+</head>
+<body>
+  <div id="curtain"><img alt="" src="./moon.svg" width="52" height="52"/>N O C T U R N E<noscript>Enable JavaScript to enter the experience.</noscript></div>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

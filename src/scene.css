@@ -1,0 +1,80 @@
+.nt-scene,
+.nt-scene__layer,
+.nt-scene__art,
+.nt-scene__weather,
+.nt-scene__tint,
+.nt-scene__grain,
+.nt-scene__vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.nt-scene {
+  background: #0c1020;
+  overflow: hidden;
+  isolation: isolate;
+  user-select: none;
+  contain: strict;
+}
+
+/* Overscan keeps edges outside the viewport during the pointer drift. */
+.nt-scene__layer {
+  inset: -10px;
+}
+.nt-scene__layer + .nt-scene__layer {
+  animation: nt-reveal 980ms cubic-bezier(0.4, 0, 0.24, 1) both;
+}
+
+.nt-scene__art {
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: brightness(var(--nt-light, 1));
+  transition: filter 0.14s ease-out;
+}
+
+.nt-scene__weather {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.nt-scene__grain {
+  opacity: var(--nt-grain, 0);
+  mix-blend-mode: soft-light;
+}
+
+.nt-scene__tint {
+  background: var(--nt-color, transparent);
+  mix-blend-mode: soft-light;
+  transition: background-color 0.14s ease-out;
+}
+
+.nt-scene__vignette {
+  background: radial-gradient(ellipse at center, transparent 20%, rgba(2, 3, 11, 0.48) 68%, #010208 100%);
+  opacity: var(--nt-vignette, 0);
+}
+
+.nt-scene[data-reduced] .nt-scene__layer {
+  animation: none;
+}
+
+@keyframes nt-reveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nt-scene__layer + .nt-scene__layer {
+    animation: none;
+  }
+  .nt-scene__art,
+  .nt-scene__tint {
+    transition: none;
+  }
+}

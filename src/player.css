@@ -1,0 +1,330 @@
+.stage.immersive {
+  height: 100dvh;
+  min-height: 0;
+}
+.stage .zenTouch,
+.stage .landing {
+  touch-action: pan-y pinch-zoom;
+}
+@media (hover: hover) and (min-width: 1024px) {
+  .dock .icon:after,
+  .playerBar .icon:after {
+    content: attr(aria-label);
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 13px);
+    transform: translateX(-50%);
+    font-size: 12px;
+    font-weight: 450;
+    white-space: nowrap;
+    color: var(--text);
+    padding: 9px 12px;
+    pointer-events: none;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: rgba(9, 11, 23, 0.96);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.18s,
+      visibility 0.18s;
+  }
+  .playerBar .icon:after {
+    top: calc(100% + 13px);
+    bottom: auto;
+  }
+  .dock .icon:is(:hover, :focus-visible):after,
+  .playerBar .icon:is(:hover, :focus-visible):after {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0.25s;
+  }
+}
+.player {
+  position: absolute;
+  inset: 0;
+  animation: fade 0.55s;
+}
+.zenTouch {
+  position: absolute;
+  inset: 0;
+}
+.player:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #05061778, transparent 23%, transparent 64%, #04051085);
+}
+.playerBar,
+.dock,
+.player:before {
+  transition:
+    opacity 0.55s,
+    visibility 0.55s;
+}
+.playerBar {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  top: calc(30px + env(safe-area-inset-top));
+  left: var(--side);
+  right: var(--side);
+}
+.playerBar .soft,
+.playerBar .utility,
+.timeBlock,
+.dock {
+  background: rgba(8, 10, 23, 0.69);
+  border: 1px solid #ffffff30;
+  backdrop-filter: blur(26px) saturate(130%);
+  box-shadow: 0 15px 70px #05041426;
+}
+.playerBar .soft:hover {
+  background: #272644;
+}
+.playerBar .utility,
+.timeBlock {
+  border-radius: 50px;
+  padding: 3px;
+  gap: 2px;
+}
+.timeBlock {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+  padding: 13px 20px;
+  font-variant-numeric: tabular-nums;
+}
+.timeBlock button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: #d6ceff;
+  border-left: 1px solid var(--line);
+  padding-left: 12px;
+}
+.dock {
+  position: absolute;
+  bottom: calc(clamp(26px, 6vh, 78px) + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 28px;
+  padding: 18px 24px;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+.transport,
+.dockTools,
+.volume {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.volume {
+  gap: 2px;
+}
+.dock .volume {
+  width: 150px;
+}
+.icon.play {
+  width: 50px;
+  height: 50px;
+}
+.play svg.lucide-play {
+  margin-left: 2px;
+}
+.dockTools {
+  padding-left: 20px;
+  border-left: 1px solid var(--line);
+}
+.track {
+  min-width: 152px;
+}
+.track > span {
+  font-size: 16px;
+  white-space: nowrap;
+  display: block;
+  animation: up 0.4s both;
+  font-weight: 550;
+}
+.track small {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: #cecddc;
+  margin-top: 6px;
+  font-size: 12px;
+}
+.player.hidden .dock,
+.player.hidden .playerBar,
+.player.hidden:before {
+  opacity: 0;
+  pointer-events: none;
+}
+.player.hidden {
+  cursor: none;
+}
+.player.zen .zenTouch {
+  z-index: 1;
+}
+@media (max-width: 930px) {
+  .dock {
+    width: min(93vw, 650px);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    padding: 15px 20px 10px;
+    gap: 12px;
+  }
+  .dock .volume {
+    width: 100%;
+    max-width: 155px;
+    justify-self: end;
+  }
+  .dockTools {
+    grid-column: 1/-1;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: 10px 0 0;
+    justify-content: space-around;
+  }
+  .track {
+    grid-row: 1;
+    min-width: 0;
+  }
+}
+@media (max-width: 640px) {
+  .playerBar {
+    top: calc(18px + env(safe-area-inset-top));
+  }
+  .playerBar .soft {
+    width: 46px;
+    height: 46px;
+    padding: 0;
+  }
+  .playerBar .soft span {
+    display: none;
+  }
+  .timeBlock {
+    left: 56px;
+    transform: none;
+    background: none;
+    box-shadow: none;
+    border: none;
+    backdrop-filter: none;
+    padding: 0;
+    text-shadow: 0 1px 7px black;
+    flex-direction: column;
+    gap: 5px;
+    align-items: flex-start;
+    font-size: 13px;
+  }
+  .timeBlock button {
+    padding: 0;
+    border: none;
+    text-shadow: 0 1px 7px black;
+  }
+  .dock {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px 3px;
+    padding: 15px 16px 10px;
+    border-radius: 24px;
+    bottom: calc(17px + env(safe-area-inset-bottom));
+  }
+  .track {
+    grid-row: 1;
+    grid-column: 1;
+    padding-left: 6px;
+  }
+  .track > span {
+    font-size: 15px;
+    white-space: normal;
+  }
+  .dock .volume {
+    grid-column: 1/-1;
+    max-width: none;
+    padding-right: 9px;
+  }
+  .dock .volume .icon {
+    height: 30px;
+  }
+  .transport,
+  .dockTools {
+    gap: 0;
+  }
+  .dockTools {
+    padding-top: 7px;
+    justify-content: space-between;
+  }
+}
+@media (max-width: 370px) {
+  .playerBar .utility .icon {
+    width: 37px;
+  }
+  .dock {
+    padding-inline: 10px;
+  }
+  .transport .icon:not(.play) {
+    width: 35px;
+  }
+  .transport .icon.play {
+    width: 45px;
+    height: 45px;
+  }
+  .track > span {
+    font-size: 14px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .playerBar {
+    top: 12px;
+  }
+  .dock {
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    padding: 9px 15px;
+    gap: 6px;
+    width: 94vw;
+    max-width: 820px;
+  }
+  .dockTools {
+    padding: 6px 0 0;
+  }
+  .dock .volume {
+    width: 130px;
+  }
+  .dock .play {
+    width: 42px;
+    height: 42px;
+  }
+  .playerBar,
+  .dock {
+    max-width: calc(100vw - 30px - env(safe-area-inset-left) - env(safe-area-inset-right));
+  }
+}
+@media (max-height: 520px) and (min-width: 756px) and (max-width: 930px) {
+  .dock {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .dock .icon:not(.play) {
+    width: 37px;
+  }
+  .dock .volume {
+    width: 102px;
+  }
+  .dockTools {
+    border: none;
+    padding: 0;
+    gap: 1px;
+  }
+  .track > span {
+    font-size: 14px;
+  }
+}
